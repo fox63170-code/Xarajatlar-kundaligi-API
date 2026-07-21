@@ -21,6 +21,18 @@ class ExpenseTestCase(TestCase):
         response = self.client.post('/api/expenses/', data, format='json')
         self.assertEqual(response.status_code, 201)
 
+    def test_create_expense_with_new_category_id(self):
+        # kategoriya 2 hali yoq, lekin xarajat yaratish ishlashi kerak
+        data = {
+            'kategoriya': 2,
+            'summa': '10000',
+            'izoh': 'test',
+            'xarajat_sanasi': str(date.today()),
+        }
+        response = self.client.post('/api/expenses/', data, format='json')
+        self.assertEqual(response.status_code, 201)
+        self.assertTrue(Category.objects.filter(id=2).exists())
+
     def test_negative_amount_error(self):
         data = {
             'kategoriya': self.category.id,
@@ -34,7 +46,7 @@ class ExpenseTestCase(TestCase):
     def test_future_date_error(self):
         kelajak = date.today() + timedelta(days=5)
         data = {
-            'kategoriya': self.category.id,
+            'kategoriya': self.category.id, 
             'summa': '10000',
             'izoh': 'test',
             'xarajat_sanasi': str(kelajak),

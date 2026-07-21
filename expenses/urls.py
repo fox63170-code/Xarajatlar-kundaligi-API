@@ -10,3 +10,4 @@ router.register(r'expenses', ExpenseViewSet, basename='expense')
 urlpatterns = [
     path('summary/', SummaryView.as_view(), name='summary'),
 ] + router.urls
+ 

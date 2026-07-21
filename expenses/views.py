@@ -18,7 +18,7 @@ class ExpenseViewSet(ModelViewSet):
     serializer_class = ExpenseSerializer
 
     def get_queryset(self):
-        # filtrlash uchun
+        
         qs = Expense.objects.all().order_by('-xarajat_sanasi')
 
         category_id = self.request.query_params.get('category')
@@ -38,13 +38,13 @@ class ExpenseViewSet(ModelViewSet):
 
 class SummaryView(APIView):
     def get(self, request):
-        # umumiy summa
+        
         total_result = Expense.objects.aggregate(total=Sum('summa'))
         total = total_result['total']
         if total is None:
             total = 0
 
-        # kategoriya boyicha - ORM ishlatamiz, loop yoq
+        
         by_category_qs = (
             Expense.objects
             .values('kategoriya__nomi')
